@@ -5,6 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import { TaskForm } from "./components/TaskForm";
+import { TaskCard } from "./components/TaskCard";
 
 const queryClient = new QueryClient();
 
@@ -17,6 +19,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/task-form" element={<TaskForm />} />
+          <Route path="/task-card" element={<TaskCard task={undefined} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
